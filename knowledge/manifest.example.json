@@ -1,0 +1,62 @@
+[
+  {
+    "documentId": "about-pmml",
+    "title": "About the Prime Ministers' Museum and Library (PMML)",
+    "sourceUrl": "https://pmml.gov.in/about-pmml",
+    "category": "about",
+    "language": "en",
+    "approved": false,
+    "approvalOwner": "PMML Content Team",
+    "lastReviewed": "2026-09-08",
+    "file": "sample/about_pmml.md",
+    "note": "SAMPLE CONTENT — replace with approved content before production"
+  },
+  {
+    "documentId": "visitor-information",
+    "title": "PMML Visitor Information — Timings, Tickets, and Directions",
+    "sourceUrl": "https://pmml.gov.in/pm-sangrahalaya",
+    "category": "visitor_information",
+    "language": "en",
+    "approved": false,
+    "approvalOwner": "PMML Content Team",
+    "lastReviewed": "2026-09-08",
+    "file": "sample/visitor_information.md",
+    "note": "SAMPLE CONTENT — ticket prices and timings must be verified before production"
+  },
+  {
+    "documentId": "library-and-archives",
+    "title": "PMML Library and Archives — Access, Catalogue, and Research",
+    "sourceUrl": "https://pmml.gov.in/library",
+    "category": "library",
+    "language": "en",
+    "approved": false,
+    "approvalOwner": "PMML Content Team",
+    "lastReviewed": "2026-09-08",
+    "file": "sample/library_and_archives.md",
+    "note": "SAMPLE CONTENT — access procedures must be verified before production"
+  },
+  {
+    "documentId": "contact-information",
+    "title": "PMML Contact Information",
+    "sourceUrl": "https://pmml.gov.in/about-pmml/contact-us",
+    "category": "contact",
+    "language": "en",
+    "approved": false,
+    "approvalOwner": "PMML Content Team",
+    "lastReviewed": "2026-09-08",
+    "file": "sample/contact_information.md",
+    "note": "SAMPLE CONTENT — contact numbers and emails must be verified before production"
+  },
+  {
+    "documentId": "nehru-planetarium",
+    "title": "Nehru Planetarium — Shows, Timings, and Bookings",
+    "sourceUrl": "https://pmml.gov.in/about-pmml/nehru-planetarium",
+    "category": "planetarium",
+    "language": "en",
+    "approved": false,
+    "approvalOwner": "PMML Content Team",
+    "lastReviewed": "2026-09-08",
+    "file": "sample/planetarium.md",
+    "note": "SAMPLE CONTENT — show timings must be verified before production"
+  }
+]

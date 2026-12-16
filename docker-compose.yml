@@ -1,0 +1,51 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pmml-chatbot-api
+    env_file: .env
+    environment:
+      - APP_ENV=development
+      - DATABASE_URL=sqlite+aiosqlite:////data/pmml_chatbot.db
+      - WIDGET_API_BASE_URL=http://localhost:8000
+      - KNOWLEDGE_BASE_PATH=/app/knowledge/sample
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount source for hot-reload in development
+      - ./backend/app:/app/app:ro
+      - ./backend/migrations:/app/migrations:ro
+      - ./knowledge/sample:/app/knowledge/sample:ro
+      - pmml-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  widget:
+    image: node:22-alpine
+    container_name: pmml-chatbot-widget
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./widget:/app
+      # Exclude node_modules from host mount
+      - /app/node_modules
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pmml-data:
+    driver: local

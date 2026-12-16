@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prime Ministers' Museum &amp; Library — Preserving and sharing the legacy of India's Prime Ministers through exhibitions, archives, research and fellowships.">
+    <title>Prime Ministers' Museum &amp; Library — PMML</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/pmml-chatbot.css">
+</head>
+<body>
+
+    <!-- ── Top utility bar ─────────────────────────────────────── -->
+    <div class="topbar" role="banner">
+        <div class="topbar-inner">
+            <span class="topbar-tagline">Government of India &nbsp;|&nbsp; New Delhi</span>
+            <a class="topbar-link" href="https://pmml.gov.in" target="_blank" rel="noopener noreferrer">pmml.gov.in ↗</a>
+        </div>
+    </div>
+
+    <!-- ── Primary header ──────────────────────────────────────── -->
+    
+
+    <!-- ── Hero ────────────────────────────────────────────────── -->
+    
+
+    <!-- ── Feature cards ───────────────────────────────────────── -->
+    
+
+    <!-- ── Info / stats strip ──────────────────────────────────── -->
+    
+
+    <!-- ── CTA banner ──────────────────────────────────────────── -->
+    <section class="cta-banner" aria-labelledby="cta-heading">
+        <div class="container cta-banner-inner">
+            <div class="cta-text">
+                <h2 class="cta-heading" id="cta-heading">Have a question about PMML?</h2>
+                <p class="cta-sub">Our AI Assistant can help with visitor information, gallery details, research programmes, archives access and much more.</p>
+            </div>
+            <button class="btn btn--white" id="cta-open-chat" aria-label="Open PMML AI Assistant">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M2 3a1 1 0 011-1h14a1 1 0 011 1v10a1 1 0 01-1 1H6l-4 4V3z" fill="currentColor"/>
+                </svg>
+                Chat with AI Assistant
+            </button>
+        </div>
+    </section>
+
+    <!-- ── Footer ──────────────────────────────────────────────── -->
+    <footer class="site-footer">
+        <div class="container site-footer-inner">
+
+            <div class="footer-brand">
+                <svg width="32" height="32" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="44" height="44" rx="4" fill="#052356"/>
+                    <rect x="6"  y="14" width="5" height="22" rx="1" fill="#f37021"/>
+                    <rect x="14" y="10" width="5" height="26" rx="1" fill="#ffffff"/>
+                    <rect x="22" y="14" width="5" height="22" rx="1" fill="#ffffff"/>
+                    <rect x="30" y="10" width="5" height="26" rx="1" fill="#f37021"/>
+                    <rect x="4"  y="36" width="36" height="3"  rx="1" fill="#f37021"/>
+                    <rect x="4"  y="8"  width="36" height="3"  rx="1" fill="#ffffff"/>
+                </svg>
+                <span class="footer-brand-name">Prime Ministers' Museum &amp; Library</span>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a class="footer-link" href="https://pmml.gov.in/pm-sangrahalaya"  target="_blank" rel="noopener noreferrer">PM Sangrahalaya</a>
+                <a class="footer-link" href="https://pmml.gov.in/library"          target="_blank" rel="noopener noreferrer">Library</a>
+                <a class="footer-link" href="https://pmml.gov.in/archives"         target="_blank" rel="noopener noreferrer">Archives</a>
+                <a class="footer-link" href="https://pmml.gov.in/research"         target="_blank" rel="noopener noreferrer">Research</a>
+                <a class="footer-link" href="https://pmml.gov.in/about-pmml"       target="_blank" rel="noopener noreferrer">About PMML</a>
+                <a class="footer-link" href="https://pmml.gov.in/book-now"         target="_blank" rel="noopener noreferrer">Book Tickets</a>
+            </nav>
+
+            <p class="footer-note">
+                This is the PMML AI Assistant staging environment. All information is sourced from official PMML knowledge documents.
+                &nbsp;·&nbsp; AI responses may not reflect the very latest updates — always verify at
+                <a class="footer-note-link" href="https://pmml.gov.in" target="_blank" rel="noopener noreferrer">pmml.gov.in</a>.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- ── Chatbot widget scripts (DO NOT MODIFY) ───────────────── -->
+    <script src="config.js"></script>
+    <script src="assets/pmml-chatbot.js"></script>
+
+    <script>
+        window.addEventListener("load", function () {
+
+            if (!window.PMMLChatbot) {
+                console.error("PMMLChatbot not loaded");
+                return;
+            }
+
+            window.PMMLChatbot.init({
+                apiBaseUrl: window.PMML_CONFIG.chatbotApiUrl,
+                title: "PMML Assistant",
+                language: localStorage.getItem('pmml-chatbot-language') || "en",
+                position: "bottom-right",
+                primaryColor: "#052356",
+                accentColor: "#f37021"
+            });
+
+            // Hero & CTA buttons open the chatbot
+            function openChat() {
+                if (window.PMMLChatbot && typeof window.PMMLChatbot.open === "function") {
+                    window.PMMLChatbot.open();
+                }
+            }
+
+            var heroBtn = document.getElementById("hero-open-chat");
+            var ctaBtn  = document.getElementById("cta-open-chat");
+            if (heroBtn) heroBtn.addEventListener("click", openChat);
+            if (ctaBtn)  ctaBtn.addEventListener("click",  openChat);
+
+        });
+    </script>
+
+</body>
+</html>
+
